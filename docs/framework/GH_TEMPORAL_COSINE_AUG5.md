@@ -46,3 +46,5 @@ PYTHONPATH=src /home/lzf/ldx/envs/tbps-image/bin/python -B -m pytest -q tests/fr
 旧五视图KL版18项CPU回归通过，旧工作树干净且旧包源码SHA保持。完整2048条Train来源预检通过，实际初始化只在CPU执行，没有加载历史训练权重或启动CUDA。上述验证不代表实际60轮训练或独立训练产物审计已经完成。
 
 CPU证据目录为 `/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_cpu_20261128`，最终测试为 `release_tests_full_support.log`，预检为 `release_preflight.log`，结构化来源记录为 `validation.json`。配置SHA256为 `88d9b68c7e9265141941d134957ab2aa503c34e7102cdcd0ab5676f3e6c8717a`。
+
+实现提交： `eeec9eacf6876a52542f8c4b5193584653420285`；本行由后续文档提交记录。
