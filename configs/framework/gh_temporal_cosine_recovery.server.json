@@ -1,0 +1,22 @@
+{
+  "GPU_math_changes": false,
+  "authorization": "user requested diagnose/fix; continue prior authorized pipeline",
+  "frozen_configuration": {
+    "path": "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/configs/framework/gh_temporal_cosine_aug5.server.json",
+    "sha256": "16b1aae7186d375a47b5517d9ca92ad2769da1cf183c3c902581d3503ee2eca5"
+  },
+  "original_failure": {
+    "path": "/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_20261128/FAIL",
+    "sha256": "9c350a3f3f66b1413de9ab71263471cdc5ba54b6a53b57e70ca7413201370461"
+  },
+  "rerun_original_Smoke": false,
+  "tool_sources": {
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/cosine_recovery/__init__.py": "81ab323cde881413d343155871980cf4bbb502b7dc3c8294f03550b143e7cd54",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/cosine_recovery/audit.py": "4535f1a45fbb84279ce04f71c3c8bd610d09769f9dfa70200ff3b0a5bd1a5b22",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/cosine_recovery/audit_math_v2.py": "7c6855f0bf68386925b8964fe67bebf76b5904fc7ff157147703ea93405b76de",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/cosine_recovery/bridge.py": "08000d0d1314e22ae5b08c3bf376b89a4ebbc60a6299a878f37f42f459cabc40",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/cosine_recovery/supervisor.py": "b361edb0ff0d1980c3b0db41d546c9f649495a0ad0bbba0d10ac7802725aec7e",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-audit-recovery-20261128/operations/gh_temporal_cosine_recovery.py": "fe20ad67914c145d0058190cd4b31af7a6e376abb5e592e33e1fefd99a5a7729"
+  },
+  "version": "GH-Temporal-Cosine-HashAudit-Recovery-v2"
+}

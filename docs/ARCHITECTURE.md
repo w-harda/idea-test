@@ -491,3 +491,7 @@ tbps.temporal_attraction 基于标准 augmented_attraction 的独立实现。每
 ## 全余弦历史参考变体
 
 `src/tbps/temporal_cosine` 和独立CLI提供直接cos目标、五视图、三头SCST及独立FP64/Train排名重算审计；复用冻结历史接口，不修改 `temporal_attraction` 或三视图标准版。配置通过完整生产源码SHA核验。
+
+## 双摘要独立审计桥
+
+operations/cosine_recovery绑定冻结训练源码，分别核验tree轮次链和原生legacy逐步链，由初始/最新/Checkpoint权重建立双摘要对应。原审计其余检查全部执行，新工具来源写入Artifact Manifest，不改旧来源和失败现场。

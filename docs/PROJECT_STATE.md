@@ -1,5 +1,9 @@
 # 项目当前状态（唯一权威入口）
 
+## 全余弦版双摘要审计恢复（2026-11-28）
+
+原Smoke计算完成后，因tree_sha与原生state_sha跨算法直接比较而停止。独立恢复工具保留两套连续链，以真实权重绑定两种摘要；10项新增CPU回归通过，正在对原Smoke完整独立重审。原源码/配置/产物/FAIL保持，未重跑Smoke；审计通过后以新身份继续Joint Smoke及原60轮计划。固定基准仍是三视图Push-Pull＋图像增强。[修复说明](framework/GH_TEMPORAL_COSINE_AUDIT_RECOVERY.md)。
+
 ## 全余弦历史Push-Pull五视图变体（2026-11-28）
 
 新增 `GH-Temporal-Cosine-Aug5-v1`：G/H使用冻结上一轮参考的直接cos目标，H增加当前Train图库排名奖励，五视图干净参考完整共享。用户已授权暂停Push-only并启动本版从零60轮及六节点Joint。30项CPU测试及冻结Train来源预检通过；Push-only已保存第10轮边界，独立Supervisor启动回执及实际阶段见控制目录。固定标准对照不变。[实现与验证](framework/GH_TEMPORAL_COSINE_AUG5.md)。

@@ -705,3 +705,7 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 标准对照为GH-PushPull-Augmentation-v1；新变体从d93ce0e五视图历史参考实现开发，Push/Pull均改为直接cos，干净参照五视图，H增加R_rank。仅实现和CPU验证，尚无GPU/训练/Test结果。见 [协议](framework/GH_TEMPORAL_COSINE_AUG5.md)。
 
 2026-11-28：用户授权开启本变体，Push-only暂停于第10轮；正式流程包含新Smoke/独立CPU审计、从零60轮及六组完整Joint/CPU审计，实际状态以独立控制回执为准。
+
+## 全余弦版审计恢复v2
+
+仅修复H摘要算法的边界比较及增加独立恢复执行器，不改损失或训练。不重跑原Smoke，正式60轮尚未开始。详见[恢复说明](framework/GH_TEMPORAL_COSINE_AUDIT_RECOVERY.md)。
