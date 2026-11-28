@@ -20,13 +20,13 @@
     "views": 5
   },
   "authorization": {
-    "GPU_experiment": false,
-    "automatic_training": false,
-    "fresh_sixty_rounds": false,
+    "GPU_experiment": true,
+    "automatic_training": true,
+    "fresh_sixty_rounds": true,
     "implementation_and_CPU_verification": true,
-    "new_Test": false,
+    "new_Test": true,
     "retry_real_failure": false,
-    "six_Joint_Tests_after_prefix_audit": false
+    "six_Joint_Tests_after_prefix_audit": true
   },
   "checkpoint_interval": 10,
   "controls": {
@@ -2431,7 +2431,7 @@
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_attraction/store.py": "7afd46222f0356b4e7e6caa9d543e4244203abf0a4d56694907eef385a21aaf5",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_attraction/views.py": "76928913347656812ce94547d9c7a8984870c8385dc96b0e096c3430257a3a7d",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/__init__.py": "f6b539ec243ba557152d3a6535ef70abc12b8b439d74953e9f360bc715445db0",
-    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/audit.py": "3eee4c3e45915af2adb3a0d32c42bccc8a957db6558c4ca0306eef96d7f856fa",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/audit.py": "9bcf5bf492b487eb82dfabc3284170f7efef9d6e383fc730f97e6efada0f86aa",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/audit_math.py": "5fefd5591b26a4a59e407816eeaa54db9a396116710db52675b88687a5cebb02",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/backend.py": "64338ef39baaa542aa1bee3755ff2aa145eed6c3feeae56fdbad09e9ebd440e1",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/src/tbps/temporal_cosine/evaluation.py": "b91c6d5a01f73070d1d5eb05da016a2bc4dbb8a4397ced6b8ded8cf6c07c3e64",
@@ -3011,7 +3011,9 @@
     "/home/lzf/ldx/projects/idea-test-tbps-gh-pushpull-augmentation-v1-20261111/operations/gh_pushpull_aug_v1_plot.py": "a2f8e2f38f50676b84c61050c7e76794b3ea113758bde9ae60d562e5d22d0e73",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-pushpull-augmentation-v1-20261111/operations/gh_pushpull_aug_v1_status.py": "2b33fec5654243c8d1de58e6a3160da0ad4974349a6883518dbe40567965c8f0",
     "/home/lzf/ldx/projects/idea-test-tbps-gh-pushpull-augmentation-v1-20261111/operations/gh_pushpull_aug_v1_supervisor.py": "a9ded5dd001f82686472f1313b21f444558477665bb46859291eaf4ff6846af2",
-    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/operations/gh_temporal_cosine_aug5.py": "f6b4ae3c6f414d548647159cefa3014dc9ddd651a228be1691860c9f75f5d073"
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/operations/gh_temporal_cosine_aug5.py": "f6b4ae3c6f414d548647159cefa3014dc9ddd651a228be1691860c9f75f5d073",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/operations/gh_temporal_cosine_aug5_status.py": "697b191a53719284cd7bc553758d15e2e24ea072f12dbf2f398252786b4e5280",
+    "/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/operations/gh_temporal_cosine_aug5_supervisor.py": "1ebb8738a0d22694f6e34b226b07bd3f6159b8197c57180950b4059b5e2b726b"
   },
   "v1_configuration": {
     "path": "/home/lzf/ldx/projects/idea-test-tbps-gh-alternating-v1-20261106/configs/framework/gh_alternating_v1.server.json",

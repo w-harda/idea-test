@@ -2,7 +2,7 @@
 
 ## 全余弦历史Push-Pull五视图变体（2026-11-28）
 
-新增 `GH-Temporal-Cosine-Aug5-v1`：G/H使用冻结上一轮参考的直接cos目标，H增加当前Train图库排名奖励，五视图干净参考完整共享。25项新版CPU测试、18项旧版回归及完整Train来源预检通过，未启动GPU、训练或Test。固定标准对照不变。[实现与验证](framework/GH_TEMPORAL_COSINE_AUG5.md)。
+新增 `GH-Temporal-Cosine-Aug5-v1`：G/H使用冻结上一轮参考的直接cos目标，H增加当前Train图库排名奖励，五视图干净参考完整共享。用户已授权暂停Push-only并启动本版从零60轮及六节点Joint。30项CPU测试及冻结Train来源预检通过；Push-only已保存第10轮边界，独立Supervisor启动回执及实际阶段见控制目录。固定标准对照不变。[实现与验证](framework/GH_TEMPORAL_COSINE_AUG5.md)。
 
 ## 上一轮参考 Push-pull 五视图变体（2026-11-28）
 

@@ -703,3 +703,5 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 ## GH-Temporal-Cosine-Aug5-v1（2026-11-28）
 
 标准对照为GH-PushPull-Augmentation-v1；新变体从d93ce0e五视图历史参考实现开发，Push/Pull均改为直接cos，干净参照五视图，H增加R_rank。仅实现和CPU验证，尚无GPU/训练/Test结果。见 [协议](framework/GH_TEMPORAL_COSINE_AUG5.md)。
+
+2026-11-28：用户授权开启本变体，Push-only暂停于第10轮；正式流程包含新Smoke/独立CPU审计、从零60轮及六组完整Joint/CPU审计，实际状态以独立控制回执为准。

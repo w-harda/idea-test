@@ -48,3 +48,17 @@ PYTHONPATH=src /home/lzf/ldx/envs/tbps-image/bin/python -B -m pytest -q tests/fr
 CPU证据目录为 `/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_cpu_20261128`，最终测试为 `release_tests_full_support.log`，预检为 `release_preflight.log`，结构化来源记录为 `validation.json`。配置SHA256为 `88d9b68c7e9265141941d134957ab2aa503c34e7102cdcd0ab5676f3e6c8717a`。
 
 实现提交： `eeec9eacf6876a52542f8c4b5193584653420285`；本行由后续文档提交记录。
+
+## 2026-11-28启动授权
+
+用户明确要求暂停Push-only并开启本版。已新增独立Supervisor和只读状态入口，授权从零60轮、每10轮配对权重和六次完整Joint/CPU审计。先暂停旧Supervisor，让旧训练在第10轮提交边界后退出；验证旧边界/配对Checkpoint清单与SHA后自动启动新版Smoke。该交接等待不检查最低空闲显存，不干预Ollama。旧Supervisor维持SIGSTOP，可由用户后续恢复。
+
+新流程为Smoke→CPU审计→Joint Smoke→CPU审计→从零正式训练，各10轮节点审计后正式Joint和独立CPU审计。真实失败保留现场并停止，不自动重试。CPU审计预先导入torchvision纯CPU注册依赖，沿用既有Push-only的兼容处理，神经前向/CUDA/Optimizer护栏不放宽。
+
+```bash
+/home/lzf/ldx/envs/tbps-image/bin/python -B /home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-aug5-20261128/operations/gh_temporal_cosine_aug5_status.py
+```
+
+控制目录为 `/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_20261128`；初始化、训练和评测均使用本版独立输出，Push-only权重不用于本版初始化。
+
+启动前验收：30项CPU测试及冻结Train来源预检通过。启动配置SHA256为 `16b1aae7186d375a47b5517d9ca92ad2769da1cf183c3c902581d3503ee2eca5`，完整日志见控制目录 `launch_tests.log` 与 `frozen_preflight.log`。

@@ -17,6 +17,7 @@ def validate_action(action,contracts,constraints):
     return len(words)
 
 def audit(path,scope,endpoint=None):
+    import torchvision.transforms.functional
     import time,resource
     started=time.monotonic()
     f,c=load(path,scope)
@@ -133,6 +134,7 @@ def audit(path,scope,endpoint=None):
 
 
 def audit_test(path,round_index,*,smoke=False):
+    import torchvision.transforms.functional
     f,c=load(path,'test')
     import torch
     torch.set_num_threads(2);require(not torch.cuda.is_initialized(),'separate CPU Test audit')
