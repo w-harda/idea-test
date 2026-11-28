@@ -62,3 +62,5 @@ CPU证据目录为 `/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_cpu_20261128`，�
 控制目录为 `/home/lzf/ldx/tmp/gh_temporal_cosine_aug5_20261128`；初始化、训练和评测均使用本版独立输出，Push-only权重不用于本版初始化。
 
 启动前验收：30项CPU测试及冻结Train来源预检通过。启动配置SHA256为 `16b1aae7186d375a47b5517d9ca92ad2769da1cf183c3c902581d3503ee2eca5`，完整日志见控制目录 `launch_tests.log` 与 `frozen_preflight.log`。
+
+执行源码提交 `f0a7ac2a708a7a6d6872eaac67c25e5062ad6dcf`；独立Supervisor PID/PGID/SID为 `2160820`，后台入口不依赖当前SSH。启动回执为控制目录 `launcher_receipt.json`，实际阶段查看 `status.json`。旧Push-only在第10轮暂停，未宣称新版Smoke、训练或Test完成。
