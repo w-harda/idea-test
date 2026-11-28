@@ -1,5 +1,9 @@
 # 项目当前状态（唯一权威入口）
 
+## 上一轮参考 Push-pull 五视图变体（2026-11-28）
+
+从标准 GH-PushPull-Augmentation-v1 的 052d2472 出发，独立实现上一轮 G/H 参考 KL Push-pull、干净图像余弦项和原始1/局部2/全局2视图。第一轮参考为 seed42 初始 G/H。H 的额外余弦参考按用户消息采用干净图片。18 项 CPU 回归和严格来源预检通过，GPU 和正式训练尚未执行。[方法与验证](framework/GH_TEMPORAL_PUSHPULL_AUG5.md)。
+
 <!-- GH_AUG_CURRENT_BEGIN -->
 ## 当前阶段：GH-PushPull-Augmentation-v1从零60轮及六Joint Test完成
 

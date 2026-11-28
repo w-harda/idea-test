@@ -1,5 +1,9 @@
 # 历史实验注册表
 
+## 上一轮参考 Push-pull 五视图变体（2026-11-28）
+
+从标准 GH-PushPull-Augmentation-v1 的 052d2472 出发，独立实现上一轮 G/H 参考 KL Push-pull、干净图像余弦项和原始1/局部2/全局2视图。第一轮参考为 seed42 初始 G/H。H 的额外余弦参考按用户消息采用干净图片。18 项 CPU 回归和严格来源预检通过，GPU 和正式训练尚未执行。[方法与验证](framework/GH_TEMPORAL_PUSHPULL_AUG5.md)。
+
 ## GH-Adversarial-Attraction-v1（2026-11-09，Full后台已启动）
 
 基准9ce332f639f733f4636c866a6027402ab2d25317，独立codex/gh-attraction-v1。共同2048 Train候选KL相互吸引/自身排斥；原模型、属性Local/Retain、K+1、H三头和预算保持。用户后续已授权从零60轮、每十轮配对CUHK-PEDES × IRRA Joint完整3074 Gallery/6156 Query。30项CPU验证及两scope来源预检PASS；真实Smoke通过及CPU审计后自动正式训练/六节点Test，失败停止不自动重试，输出和控制使用独立attraction-v1身份。执行Commit `ec197618e639b169ebece0c317f5e36e9f5bd141`，Supervisor PID/PGID/SID3043588已脱离SSH并启动首Smoke子进程。仅启动核验，未持续查看进度或宣称任何GPU阶段/正式结果完成。见[启动回执](framework/GH_ATTRACTION_V1_FULL_LAUNCH.md)。[方法与范围](framework/GH_ATTRACTION_V1.md)。

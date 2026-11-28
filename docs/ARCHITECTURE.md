@@ -483,3 +483,7 @@ A1不消费新文本条件，B消费，二者均刷新G→H反馈。Loss/Reward/
 ## Push-pull三视图图像增强
 
 新增tbps.augmented_attraction，复用冻结push-pull目标和原G/H模型，CPU可回放局部/全局recipe生成三个G训练输入。多视图Global平均，属性Local/Retain仅原始视图；当前G完整三视图库引导原H三头SCST一次更新。独立分片Journal、逐视图FP64审计、最新Bank像素回放、配对Checkpoint原生IRRA六Full与报告执行链，不改历史包。见[协议](framework/GH_PUSHPULL_AUG_V1.md)。
+
+## 上一轮参考与五视图变体
+
+tbps.temporal_attraction 基于标准 augmented_attraction 的独立实现。每轮冻结 G/H 参考并绑定同一五视图 recipe，G/H 各自的 KL 排斥目标采用上一轮同模态表示，吸引目标采用上一轮跨模态表示。余弦项读冻结干净图像，原生预算、K+1 与三头 SCST 继续复用。新执行与 CPU 审计身份绑定独立配置，初始化和边界恢复后重新建立轮首参考。
