@@ -1,5 +1,9 @@
 # 项目当前状态（唯一权威入口）
 
+## 平滑无龟甲纹全余弦五视图候选变体（2026-11-29）
+
+新增 `GH-Temporal-Cosine-Smooth-Aug5-v1`：在全余弦五视图版基础上，加入 `ReflectionPad`、无空间去均值 `ChannelSpatialRMSNorm2d`、无 hook 纯函数谱范数上限 `SpectralCappedConv2d`、抗混叠二项式低通下采样、一阶 Charbonnier TV 惩罚（`tv_weight=0.05, tv_eps=0.001`）及样本内 `K+1` 步梯度累积（`accumulate_sample_steps=true`），并原生写入 `H` 双摘要审计与 R10 样图对比预览。32 项 CPU 测试与真实 `train` 预检通过；配置 SHA-256 `3702f4613f96ccd8f29a6255186ef72dba06439c9b0dcfad2dec278ea6b5f5d5`。固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。[方法与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。
+
 ## 全余弦版双摘要审计恢复（2026-11-28）
 
 原Smoke计算完成后，因tree_sha与原生state_sha跨算法直接比较而停止。独立恢复工具保留两套连续链，以真实权重绑定两种摘要；10项新增CPU回归及原Smoke完整独立CPU审计通过（27 G/7 H/10240视图）。新恢复Supervisor已启动，从Joint Smoke继续；实际阶段以新控制回执为准。原源码/配置/产物/FAIL保持，未重跑Smoke；审计通过后以新身份继续Joint Smoke及原60轮计划。固定基准仍是三视图Push-Pull＋图像增强。[修复说明](framework/GH_TEMPORAL_COSINE_AUDIT_RECOVERY.md)。

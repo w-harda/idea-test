@@ -709,3 +709,7 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 ## 全余弦版审计恢复v2
 
 仅修复H摘要算法的边界比较及增加独立恢复执行器，不改损失或训练。不重跑原Smoke，正式60轮尚未开始。详见[恢复说明](framework/GH_TEMPORAL_COSINE_AUDIT_RECOVERY.md)。
+
+## 平滑全余弦五视图变体（GH-Temporal-Cosine-Smooth-Aug5-v1）
+
+基于 `GH-Temporal-Cosine-Aug5-v1`（`dacef44`）独立实现架构级去龟甲纹生成器、一阶 TV 平滑与样本内梯度累积；固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。见 [方案与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。

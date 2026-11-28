@@ -495,3 +495,7 @@ tbps.temporal_attraction 基于标准 augmented_attraction 的独立实现。每
 ## 双摘要独立审计桥
 
 operations/cosine_recovery绑定冻结训练源码，分别核验tree轮次链和原生legacy逐步链，由初始/最新/Checkpoint权重建立双摘要对应。原审计其余检查全部执行，新工具来源写入Artifact Manifest，不改旧来源和失败现场。
+
+## 平滑无龟甲纹全余弦五视图变体
+
+`src/tbps/temporal_cosine_smooth` 提供去空间去均值的 `SmoothImageGenerator`（ReflectionPad + ChannelSpatialRMSNorm2d + 纯函数 SpectralCappedConv2d + BlurDownsample2d）、归一化残差一阶 TV 正则与 FP64 重算、样本内 `K+1` 步梯度累积、原生双摘要 `H` 账本与 R10 样图预览，不修改 `temporal_cosine` 或三视图标准版。
