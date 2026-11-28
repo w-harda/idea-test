@@ -39,3 +39,10 @@
 ```bash
 /home/lzf/ldx/envs/tbps-image/bin/python -B /home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-smooth-aug5-20261129/operations/gh_temporal_cosine_smooth_aug5_status.py
 ```
+
+## 启动回执
+
+- 执行代码 Commit：`2f8adfa911836d6d6c3211291a042bbd046c5151`
+- 最终冻结配置 SHA-256：`1764f99f6dd9900867a58a19f0781c50e536917828348ce29cec992e400f4d89`
+- Supervisor PID/PGID/SID：`2832518`（控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129`）
+- 旧版交接：原全余弦恢复流水线 Supervisor PID `2326796` 已安全 `SIGSTOP`，训练子进程 PID `2330615` 已收到 `SIGTERM` 等待提交当前轮次边界后退出。
