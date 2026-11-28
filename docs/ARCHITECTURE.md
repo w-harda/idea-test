@@ -487,3 +487,7 @@ A1不消费新文本条件，B消费，二者均刷新G→H反馈。Loss/Reward/
 ## 上一轮参考与五视图变体
 
 tbps.temporal_attraction 基于标准 augmented_attraction 的独立实现。每轮冻结 G/H 参考并绑定同一五视图 recipe，G/H 各自的 KL 排斥目标采用上一轮同模态表示，吸引目标采用上一轮跨模态表示。余弦项读冻结干净图像，原生预算、K+1 与三头 SCST 继续复用。新执行与 CPU 审计身份绑定独立配置，初始化和边界恢复后重新建立轮首参考。
+
+## 全余弦历史参考变体
+
+`src/tbps/temporal_cosine` 和独立CLI提供直接cos目标、五视图、三头SCST及独立FP64/Train排名重算审计；复用冻结历史接口，不修改 `temporal_attraction` 或三视图标准版。配置通过完整生产源码SHA核验。
