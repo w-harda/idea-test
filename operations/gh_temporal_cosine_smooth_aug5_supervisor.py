@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 PY = "/home/lzf/ldx/envs/tbps-image/bin/python"
 CFG = ROOT / "configs/framework/gh_temporal_cosine_smooth_aug5.server.json"
-CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129")
+CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v3_20261129")
 
 
 def proc_state(pid, proc=Path("/proc")):
@@ -109,6 +109,7 @@ def main():
             "MPLCONFIGDIR": str(CTL / "matplotlib"),
             "XDG_CACHE_HOME": str(CTL / "cache"),
             "CUDA_CACHE_PATH": str(CTL / "cuda_cache"),
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
         }
 
         def status(phase, **extra):
