@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 PY = "/home/lzf/ldx/envs/tbps-image/bin/python"
 CFG = ROOT / "configs/framework/gh_temporal_cosine_smooth_aug5.server.json"
-CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129")
+CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129")
 
 
 def proc_state(pid, proc=Path("/proc")):

@@ -4,7 +4,7 @@ import datetime
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
-CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129")
+CTL = Path("/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129")
 
 
 def main():

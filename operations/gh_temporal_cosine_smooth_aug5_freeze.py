@@ -10,7 +10,7 @@ from tbps.artifacts import json_bytes, read_json, sha_file
 def main():
     old = ROOT / "configs/framework/gh_temporal_cosine_aug5.server.json"
     f = copy.deepcopy(read_json(old))
-    base = "/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-20261129"
+    base = "/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-v2-20261129"
     cfg = ROOT / "configs/framework/gh_temporal_cosine_smooth_aug5.server.json"
     baseline_g10 = Path("/home/lzf/ldx/outputs/tbps-framework-gh-pushpull-aug-v1-20261111/train/checkpoints/round_10/G.pt")
     if not baseline_g10.is_file():
@@ -22,7 +22,7 @@ def main():
         test_output=base + "/test",
         outputs={k: base + "/" + k for k in ("smoke", "train")},
         audits={k: base + "/" + k + "_cpu_audit" for k in ("smoke", "train")},
-        controls={k: f"/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_{k}_20261129" for k in ("smoke", "train")},
+        controls={k: f"/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_{k}_20261129" for k in ("smoke", "train")},
         smooth_control={
             "reflection_padding": True,
             "spectral_norm": True,

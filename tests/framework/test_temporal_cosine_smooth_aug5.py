@@ -284,3 +284,99 @@ def test_preview_render_and_delta_stats(tmp_path):
     assert (out_dir / "sample_000/comparison.png").is_file()
     stats = compute_delta_stats(clean, clean)
     assert stats["mae_rgb_levels"] == 0.0 and stats["tv_l1_levels"] == 0.0
+
+
+def test_store_commit_attaches_g_rollout_and_bank_view_inputs(tmp_path):
+    import json
+    from tbps.artifacts import ArtifactStore, FileRef, json_bytes, sha_file
+    from tbps.alternating.formal_state import tensor_bytes
+    from tbps.temporal_cosine_smooth.store import FreshJournal, prune_owned, read_ledger
+
+    base = tmp_path / "tbps-framework-gh-temporal-cosine-smooth-aug5-v2-test"
+    run = base / "smoke"
+    rollout_action = {
+        "original": "a man in red",
+        "adversarial": "a man in rеd",
+        "edits": [{"position": 10}],
+        "K": 1,
+        "native_action": {"fixed_NOOP": False},
+    }
+    io_store = ArtifactStore(run / "round_io/round_0001", new_base=str(base))
+    io_store.publish("rollout_0000", {"action.json": json_bytes(rollout_action)}, {"row": "r0"})
+
+    features = torch.randn(1, 512)
+    view_features = torch.randn(1, 5, 512)
+    view_entries = [{
+        "row": "r0",
+        "input_sha256": "a" * 64,
+        "recipe_sha256": "b" * 64,
+        "feature_sha256": tree_sha(view_features[0]),
+        "view_linf": [0.01] * 5,
+    }]
+    bank_store = ArtifactStore(run / "B/bank_1", new_base=str(base))
+    bank_store.publish(
+        "completed",
+        {
+            "features.pt": tensor_bytes(features),
+            "view_features.pt": tensor_bytes(view_features),
+            "view_inputs.json": json_bytes({"entries": view_entries}),
+        },
+        {"round": 1},
+    )
+    bank_manifest_p = run / "B/bank_1/completed/manifest.json"
+    bank_ref = FileRef(str(bank_manifest_p), sha_file(bank_manifest_p))
+
+    init_state = {
+        "G": {"w": torch.tensor([0.0])},
+        "H": {"h": torch.tensor([0.0])},
+        "cursor": {"round": 0, "g_updates": 0, "h_visits": 0, "h_updates": 0},
+        "training_configuration": {"smooth_control": asdict(SmoothSettings())},
+    }
+    state = {
+        "G": {"w": torch.tensor([1.0])},
+        "H": {"h": torch.tensor([2.0])},
+        "cursor": {"round": 1, "g_updates": 1, "h_visits": 1, "h_updates": 1},
+        "training_configuration": {"smooth_control": asdict(SmoothSettings())},
+    }
+    ledger = {
+        "round": 1,
+        "G_before": tree_sha(init_state["G"]),
+        "G_after": tree_sha(state["G"]),
+        "H_before": tree_sha(init_state["H"]),
+        "H_after": tree_sha(state["H"]),
+        "g_orders": [["r0"]],
+        "h_orders": [["r0"]],
+        "G": [{"row_id": "r0", "optimizer_steps": 1, "serial_passes": 1}],
+        "H": [{"row_id": "r0", "optimizer_steps_this_step": 1}],
+        "conditions": [{"row": "r0", "identity": {"original_caption_sha256": "c" * 64}, "evidence": {"new_JVPs": 0}}],
+        "bank": {"g_state_sha256": tree_sha(state["G"]), "ordered_train_ids": ["r0"]},
+    }
+
+    journal = FreshJournal(run, "cfgsha", str(base))
+    journal.initialize({"schema": "test"}, init_state)
+    journal.begin(1, init_state)
+    journal.commit(1, state, ledger, bank_ref)
+
+    ledger_path = run / "ledgers/round_0001/ledger.json"
+    raw_summary = json.loads(ledger_path.read_text(encoding="utf-8"))
+    assert "conditions" not in raw_summary
+    assert set(raw_summary["sharded_arrays"]) == {"G", "H", "conditions"}
+
+    loaded = read_ledger(ledger_path)
+    loaded_conditions = list(loaded["conditions"])
+    assert len(loaded_conditions) == 1
+    assert loaded_conditions[0]["G_rollout"] == rollout_action
+    assert loaded["bank_view_inputs"] == view_entries
+    assert loaded["bank_features_sha256"] == sha_file(run / "ledgers/round_0001/bank_features.pt")
+    assert loaded["bank_view_features_sha256"] == sha_file(run / "ledgers/round_0001/bank_view_features.pt")
+
+    prunable = run / "round_0001"
+    prunable.mkdir()
+    (prunable / "tmp.txt").write_text("ok", encoding="utf-8")
+    prune_owned(prunable, run)
+    assert not prunable.exists()
+
+    outside = base / "outside"
+    outside.mkdir()
+    with pytest.raises(ValueError):
+        prune_owned(outside, run)

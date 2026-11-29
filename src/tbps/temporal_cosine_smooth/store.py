@@ -1,6 +1,5 @@
 """Sharded ledgers, ten-round paired G/H evaluation checkpoints, and rolling boundary retirement."""
 from pathlib import Path
-import json
 import os
 import shutil
 from tbps.artifacts import ArtifactStore, FileRef, sha_file, read_json, json_bytes, _fsync
@@ -27,7 +26,7 @@ def prune_owned(path, run_root):
     target = Path(path).resolve()
     root = Path(run_root).resolve()
     require(root.name in ("train", "smoke")
-            and root.parent.name == "tbps-framework-gh-temporal-cosine-smooth-aug5-20261129",
+            and root.parent.name.startswith("tbps-framework-gh-temporal-cosine-smooth-aug5-"),
             "smooth variant owned root")
     require(target.is_relative_to(root) and target != root and not Path(path).is_symlink(),
             "prune confined to owned run")
@@ -80,36 +79,32 @@ class FreshJournal:
                 "state/bank binding")
         self.art.verify(f"claim_{index:04d}")
         io = ArtifactStore(self.run / "round_io" / f"round_{index:04d}", new_base=self.base)
-        io.publish("completed", {"summary.json": json_bytes({
-            "round": index,
-            "conditions": len(ledger["conditions"]),
-            "cursor": state["cursor"],
-        })}, {"configuration": self.config})
+        require(len(ledger["conditions"]) == len(ledger["g_orders"][0]), "all G contexts preserved")
+        for pos, (condition, row) in enumerate(zip(ledger["conditions"], ledger["g_orders"][0])):
+            require(condition["row"] == row, "context original order")
+            io.verify(f"rollout_{pos:04d}")
+            condition["G_rollout"] = read_json(io.root / f"rollout_{pos:04d}/action.json")
+        bank = ArtifactStore(self.run / "B" / f"bank_{index}", new_base=self.base)
+        bank_manifest = bank.verify("completed")
+        source = bank.root / "completed/features.pt"
+        view_source = bank.root / "completed/view_features.pt"
+        ledger["bank_features_sha256"] = sha_file(source)
+        ledger["bank_manifest_snapshot"] = bank_manifest
+        ledger["bank_view_features_sha256"] = sha_file(view_source)
+        ledger["bank_view_inputs"] = read_json(bank.root / "completed/view_inputs.json")["entries"]
         sharded = shard_ledger(ledger)
-        bank = self.run / "B" / f"bank_{index}"
-        bf = bank / "completed/features.pt"
-        bvf = bank / "completed/view_features.pt"
-        bm = read_json(bank / "completed/manifest.json")
-        sharded["bank_features.pt"] = bf.read_bytes()
-        sharded["bank_view_features.pt"] = bvf.read_bytes()
-        extra = json_bytes({
-            **read_json(io.root / "completed/summary.json"),
-            **json.loads(sharded["ledger.json"].decode("utf-8")),
-            "bank_manifest_snapshot": bm,
-            "bank_features_sha256": sha_file(bf),
-            "bank_view_features_sha256": sha_file(bvf),
-        })
-        sharded["ledger.json"] = extra
+        sharded["bank_features.pt"] = source.read_bytes()
+        sharded["bank_view_features.pt"] = view_source.read_bytes()
         self.ledgers.publish(
-            f"round_{index:04d}", sharded,
-            {"round": index, "configuration": self.config,
+            f"round_{index:04d}",
+            sharded,
+            {"round": index, "configuration": self.config, "state_sha": tree_sha(state),
              "G_after": ledger["G_after"], "H_after": ledger["H_after"]},
-            sources=(bank_ref, FileRef(str(io.root / "completed/manifest.json"), sha_file(io.root / "completed/manifest.json"))),
         )
         lm = self.run / "ledgers" / f"round_{index:04d}" / "manifest.json"
         self.art.publish(
             f"round_{index:04d}",
-            {"state.pt": tensor_bytes(state), "ledger.json": extra},
+            {"state.pt": tensor_bytes(state), "ledger.json": sharded["ledger.json"]},
             {"round": index, "configuration": self.config, "state_sha": tree_sha(state)},
             sources=(bank_ref, FileRef(str(lm), sha_file(lm))),
         )
@@ -143,8 +138,8 @@ class FreshJournal:
             prev = index - 1
             old = self.root / f"round_{prev:04d}"
             m = self.art.verify(old.name)
-            bank = self.run / "B" / f"bank_{prev}"
-            oldbank = read_json(bank / "completed/manifest.json")
+            bank_dir = self.run / "B" / f"bank_{prev}"
+            oldbank = read_json(bank_dir / "completed/manifest.json")
             self.art.publish(
                 f"retired_{prev:04d}",
                 {"retirement.json": json_bytes({
@@ -156,7 +151,7 @@ class FreshJournal:
                 })},
                 {"configuration": self.config, "explicit_rolling_retention": True},
             )
-            for target in (old, bank, self.run / "round_io" / f"round_{prev:04d}"):
+            for target in (old, bank_dir, self.run / "round_io" / f"round_{prev:04d}"):
                 prune_owned(target, self.run)
 
     def load_latest(self, parents):
