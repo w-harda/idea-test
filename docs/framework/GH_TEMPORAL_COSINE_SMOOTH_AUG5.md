@@ -25,24 +25,31 @@
   3. `07_preview_10`（原生 `384×128` 样图对比：`Clean` / `Standard_R10` / `Smooth_Cosine_R10` + `Delta × 8` + `TV`/`corr` 指标）
   4. `08_test_10`（CUHK-PEDES × IRRA 3074 Gallery / 6156 Query 完整 Joint Test）→ `09_audit_test_10`
 
-## CPU 验证与来源冻结
+## CPU 验证与来源冻结（Attempt 2 / v2）
 
-- 已执行 `tests/framework/test_temporal_cosine_smooth_aug5.py` 与 `tests/framework/test_temporal_cosine_aug5.py` 共 **32 项纯 CPU 用例全部通过**（`CUDA` 零初始化）。
-- 已生成冻结配置 `configs/framework/gh_temporal_cosine_smooth_aug5.server.json`（SHA-256: `3702f4613f96ccd8f29a6255186ef72dba06439c9b0dcfad2dec278ea6b5f5d5`），并通过真实来源与初始化 `preflight --scope train`（`GH_TEMPORAL_COSINE_SMOOTH_AUG_CPU_PREFLIGHT_PASS`）。
+- 修复 `src/tbps/temporal_cosine_smooth/store.py` 在 `FreshJournal.commit` 分片落盘前未补挂 `G_rollout` 与 `bank_view_inputs` 的遗漏，以及 `prune_owned` 根目录前缀判定。
+- 已执行 `tests/framework/test_temporal_cosine_smooth_aug5.py` 与 `tests/framework/test_temporal_cosine_aug5.py` 共 **33 项纯 CPU 用例全部通过**（`CUDA` 零初始化，`2.59s`）。
+- 已重新冻结配置 `configs/framework/gh_temporal_cosine_smooth_aug5.server.json`（SHA-256: `b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`），并通过 `preflight --scope smoke` 与 `preflight --scope train`（`GH_TEMPORAL_COSINE_SMOOTH_AUG_CPU_PREFLIGHT_PASS`）。
 
-## 路径与检查命令
+## 路径与检查命令（Attempt 2 / v2）
 
 - 工作树：`/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-smooth-aug5-20261129`
-- 输出目录：`/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-20261129`
-- 控制目录：`/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129`
+- 新版输出目录：`/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-v2-20261129`
+- 新版控制目录：`/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129`
 
 ```bash
 /home/lzf/ldx/envs/tbps-image/bin/python -B /home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-smooth-aug5-20261129/operations/gh_temporal_cosine_smooth_aug5_status.py
 ```
 
-## 启动回执
+## 启动与失败留档回执
 
-- 执行代码 Commit：`2f8adfa911836d6d6c3211291a042bbd046c5151`
-- 最终冻结配置 SHA-256：`1764f99f6dd9900867a58a19f0781c50e536917828348ce29cec992e400f4d89`
-- Supervisor PID/PGID/SID：`2832518`（控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129`）
-- 旧版交接：原全余弦恢复流水线 Supervisor PID `2326796` 已安全 `SIGSTOP`，训练子进程 PID `2330615` 已收到 `SIGTERM` 等待提交当前轮次边界后退出。
+### Attempt 2（v2 当前运行）
+
+- 执行代码 Commit：`6b9745b26aa60e0c5bedcd1933f3fe1e78047369`
+- 冻结配置 SHA-256：`b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`
+- Supervisor PID/PGID/SID：`1053356`（控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129`）
+- 启动核验：`00_cpu_preflight` 通过，已进入 `01_smoke`（子进程 `PID 1053651`，GPU 显存 `1,286 MiB`，外部 `ollama` `20,176 MiB` 未触碰）。
+
+### Attempt 1（历史失败留档，原样保留）
+
+- 执行 Commit `2f8adfa911836d6d6c3211291a042bbd046c5151`，Supervisor PID `2832518`。已完成旧版全余弦恢复流水线安全交接（原版完整停在 Round 2 `stopped_2`，Supervisor `2326796` 保持 `SIGSTOP`），且 `01_smoke` GPU 通过（`1005.86s`，峰值 `3,498 MiB`）；随后在 `02_smoke_audit` 因 `store.py` 漏挂 `G_rollout` 触发 `KeyError` 安全停止。产物 `/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-20261129` 与控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_20261129` 均原样保留。

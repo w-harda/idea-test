@@ -1,8 +1,8 @@
 # 项目当前状态（唯一权威入口）
 
-## 平滑无龟甲纹全余弦五视图候选变体（2026-11-29）
+## 平滑无龟甲纹全余弦五视图候选变体（2026-11-29，v2 已启动）
 
-新增 `GH-Temporal-Cosine-Smooth-Aug5-v1`：在全余弦五视图版基础上，加入 `ReflectionPad`、无空间去均值 `ChannelSpatialRMSNorm2d`、无 hook 纯函数谱范数上限 `SpectralCappedConv2d`、抗混叠二项式低通下采样、一阶 Charbonnier TV 惩罚（`tv_weight=0.05, tv_eps=0.001`）及样本内 `K+1` 步梯度累积（`accumulate_sample_steps=true`），并原生写入 `H` 双摘要审计与 R10 样图对比预览。32 项 CPU 测试与真实 `train` 预检通过；配置 SHA-256 `3702f4613f96ccd8f29a6255186ef72dba06439c9b0dcfad2dec278ea6b5f5d5`。固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。[方法与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。
+新增 `GH-Temporal-Cosine-Smooth-Aug5-v1`：在全余弦五视图版基础上，加入 `ReflectionPad`、无空间去均值 `ChannelSpatialRMSNorm2d`、无 hook 纯函数谱范数上限 `SpectralCappedConv2d`、抗混叠二项式低通下采样、一阶 Charbonnier TV 惩罚（`tv_weight=0.05, tv_eps=0.001`）及样本内 `K+1` 步梯度累积（`accumulate_sample_steps=true`），并原生写入 `H` 双摘要审计与 R10 样图对比预览。Attempt 1（`2f8adfa9`）在完成原版 Round 2 安全停界交接及 `01_smoke`（`1005.86s` / `3,498 MiB`）后于 `02_smoke_audit` 因 `store.py` 漏挂 `G_rollout` 停止，现场原样保留。修复 `store.py` 账本拼装与 `v2` 路径后，33 项 CPU 测试与双预检通过；执行 Commit `6b9745b2`、配置 SHA-256 `b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`，独立 `v2` Supervisor `PID 1053356` 已在 `01_smoke` 阶段成功加载 GPU。固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。[方法与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。
 
 ## 全余弦版双摘要审计恢复（2026-11-28）
 
