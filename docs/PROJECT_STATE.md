@@ -1,8 +1,8 @@
 # 项目当前状态（唯一权威入口）
 
-## 平滑无龟甲纹全余弦五视图候选变体（2026-11-29，v2 已启动）
+## 平滑无龟甲纹全余弦五视图候选变体（2026-11-29，v3 已启动）
 
-新增 `GH-Temporal-Cosine-Smooth-Aug5-v1`：在全余弦五视图版基础上，加入 `ReflectionPad`、无空间去均值 `ChannelSpatialRMSNorm2d`、无 hook 纯函数谱范数上限 `SpectralCappedConv2d`、抗混叠二项式低通下采样、一阶 Charbonnier TV 惩罚（`tv_weight=0.05, tv_eps=0.001`）及样本内 `K+1` 步梯度累积（`accumulate_sample_steps=true`），并原生写入 `H` 双摘要审计与 R10 样图对比预览。Attempt 1（`2f8adfa9`）在完成原版 Round 2 安全停界交接及 `01_smoke`（`1005.86s` / `3,498 MiB`）后于 `02_smoke_audit` 因 `store.py` 漏挂 `G_rollout` 停止，现场原样保留。修复 `store.py` 账本拼装与 `v2` 路径后，33 项 CPU 测试与双预检通过；执行 Commit `6b9745b2`、配置 SHA-256 `b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`，独立 `v2` Supervisor `PID 1053356` 已在 `01_smoke` 阶段成功加载 GPU。固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。[方法与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。
+新增 `GH-Temporal-Cosine-Smooth-Aug5-v1`：在全余弦五视图版基础上，加入 `ReflectionPad`、无空间去均值 `ChannelSpatialRMSNorm2d`、无 hook 纯函数谱范数上限 `SpectralCappedConv2d`、抗混叠二项式低通下采样、一阶 Charbonnier TV 惩罚（`tv_weight=0.05, tv_eps=0.001`）及样本内 `K+1` 步梯度累积（`accumulate_sample_steps=true`），并原生写入 `H` 双摘要审计与 R10 样图对比预览。Attempt 1（`2f8adfa9`）止于 `02_smoke_audit`；Attempt 2（`6b9745b2`，`v2`）完整通过 `00_cpu_preflight` ～ `04_joint_smoke_audit` 全部链路验证，在 `05_train_to_10` 因当时外部 `ollama` 占用 `19.70 GiB` 显存触发真实 CUDA OOM 安全停止，二者现场均原样保留。配置独立 `v3` 路径与 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 后，33 项 CPU 测试与双预检通过；执行 Commit `49a41217`、配置 SHA-256 `7477fd1f7fe4f64413b0174d02d3f43341e23400bb4dd368a8b82a52b774b2a3`，独立 `v3` Supervisor `PID 2466405` 已在 `01_smoke` 阶段成功加载 GPU（RTX 4090 空闲 `22.8 GiB`）。固定对照仍为三视图 `GH-PushPull-Augmentation-v1`。[方法与验证](framework/GH_TEMPORAL_COSINE_SMOOTH_AUG5.md)。
 
 ## 全余弦版双摘要审计恢复（2026-11-28）
 

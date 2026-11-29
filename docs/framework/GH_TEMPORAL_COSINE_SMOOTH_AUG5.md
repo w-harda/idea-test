@@ -25,17 +25,17 @@
   3. `07_preview_10`（原生 `384×128` 样图对比：`Clean` / `Standard_R10` / `Smooth_Cosine_R10` + `Delta × 8` + `TV`/`corr` 指标）
   4. `08_test_10`（CUHK-PEDES × IRRA 3074 Gallery / 6156 Query 完整 Joint Test）→ `09_audit_test_10`
 
-## CPU 验证与来源冻结（Attempt 2 / v2）
+## CPU 验证与来源冻结（Attempt 3 / v3）
 
-- 修复 `src/tbps/temporal_cosine_smooth/store.py` 在 `FreshJournal.commit` 分片落盘前未补挂 `G_rollout` 与 `bank_view_inputs` 的遗漏，以及 `prune_owned` 根目录前缀判定。
-- 已执行 `tests/framework/test_temporal_cosine_smooth_aug5.py` 与 `tests/framework/test_temporal_cosine_aug5.py` 共 **33 项纯 CPU 用例全部通过**（`CUDA` 零初始化，`2.59s`）。
-- 已重新冻结配置 `configs/framework/gh_temporal_cosine_smooth_aug5.server.json`（SHA-256: `b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`），并通过 `preflight --scope smoke` 与 `preflight --scope train`（`GH_TEMPORAL_COSINE_SMOOTH_AUG_CPU_PREFLIGHT_PASS`）。
+- 在不改动任何 `src/tbps/*` 数值、模型、训练与审计代码的前提下，切换到独立 `v3` 输出/控制目录并在 `gh_temporal_cosine_smooth_aug5_supervisor.py` 子进程环境中增加 `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 以减少显存碎片。
+- 已执行 `tests/framework/test_temporal_cosine_smooth_aug5.py` 与 `tests/framework/test_temporal_cosine_aug5.py` 共 **33 项纯 CPU 用例全部通过**（`CUDA` 零初始化，`11.41s`）。
+- 已重新冻结配置 `configs/framework/gh_temporal_cosine_smooth_aug5.server.json`（SHA-256: `7477fd1f7fe4f64413b0174d02d3f43341e23400bb4dd368a8b82a52b774b2a3`），并通过 `preflight --scope smoke` 与 `preflight --scope train`（`GH_TEMPORAL_COSINE_SMOOTH_AUG_CPU_PREFLIGHT_PASS`）。
 
-## 路径与检查命令（Attempt 2 / v2）
+## 路径与检查命令（Attempt 3 / v3）
 
 - 工作树：`/home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-smooth-aug5-20261129`
-- 新版输出目录：`/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-v2-20261129`
-- 新版控制目录：`/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129`
+- 新版输出目录：`/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-v3-20261129`
+- 新版控制目录：`/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v3_20261129`
 
 ```bash
 /home/lzf/ldx/envs/tbps-image/bin/python -B /home/lzf/ldx/projects/idea-test-tbps-gh-temporal-cosine-smooth-aug5-20261129/operations/gh_temporal_cosine_smooth_aug5_status.py
@@ -43,12 +43,16 @@
 
 ## 启动与失败留档回执
 
-### Attempt 2（v2 当前运行）
+### Attempt 3（v3 当前运行）
 
-- 执行代码 Commit：`6b9745b26aa60e0c5bedcd1933f3fe1e78047369`
-- 冻结配置 SHA-256：`b5fd9a607053367cb862bedd49b63baaea4b1df24532f2c56d11b714a5ccaf07`
-- Supervisor PID/PGID/SID：`1053356`（控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129`）
-- 启动核验：`00_cpu_preflight` 通过，已进入 `01_smoke`（子进程 `PID 1053651`，GPU 显存 `1,286 MiB`，外部 `ollama` `20,176 MiB` 未触碰）。
+- 执行代码 Commit：`49a41217cba77be8bfb3ecaba55e327e18e94ab7`
+- 冻结配置 SHA-256：`7477fd1f7fe4f64413b0174d02d3f43341e23400bb4dd368a8b82a52b774b2a3`
+- Supervisor PID/PGID/SID：`2466405`（控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v3_20261129`）
+- 启动核验：`00_cpu_preflight` 通过，已进入 `01_smoke`（子进程 `PID 2466890`，GPU 显存 `1,228 MiB`，RTX 4090 空闲 `22,846 MiB`）。
+
+### Attempt 2（v2 历史失败留档，原样保留）
+
+- 执行 Commit `6b9745b26aa60e0c5bedcd1933f3fe1e78047369`，Supervisor PID `1053356`。`00_cpu_preflight`、`01_smoke`（`996.11s` / 峰值 `3,498 MiB`）、`02_smoke_audit`、`03_joint_smoke`、`04_joint_smoke_audit` 全部通过（`exit 0`）；进入 `05_train_to_10` Round 1 时因当时外部 `ollama` 占用 `19.70 GiB` 仅余 `16.38 MiB` 触发真实 CUDA OOM 停止，未重试。产物 `/home/lzf/ldx/outputs/tbps-framework-gh-temporal-cosine-smooth-aug5-v2-20261129` 与控制目录 `/home/lzf/ldx/tmp/gh_temporal_cosine_smooth_aug5_v2_20261129` 均原样保留。
 
 ### Attempt 1（历史失败留档，原样保留）
 
