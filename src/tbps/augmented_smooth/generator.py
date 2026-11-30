@@ -24,7 +24,11 @@ def check_pixels(image):
 
 
 def epsilon_tensor(image, epsilon):
-    return image.new_tensor(epsilon)
+    cap = image.new_tensor(epsilon)
+    with torch.no_grad():
+        if float(cap.double()) > epsilon:
+            cap = torch.nextafter(cap, torch.zeros_like(cap))
+    return cap
 
 
 class ChannelSpatialRMSNorm2d(nn.Module):
@@ -207,7 +211,7 @@ class SmoothImageGeneratorV2(nn.Module):
         hidden = self.up2(F.interpolate(hidden, size=image.shape[-2:], mode="bilinear", align_corners=False))
         raw = torch.tanh(self.output(hidden))
         if self.output_blur is not None:
-            raw = self.output_blur(raw)
+            raw = self.output_blur(raw).clamp(-1.0, 1.0)
         return epsilon_tensor(image, self.epsilon) * raw
 
 

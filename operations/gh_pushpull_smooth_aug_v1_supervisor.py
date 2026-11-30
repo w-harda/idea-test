@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 PY = "/home/lzf/ldx/envs/tbps-image/bin/python"
 CFG = ROOT / "configs/framework/gh_pushpull_smooth_aug_v1.server.json"
-CTL = Path("/home/lzf/ldx/tmp/gh_pushpull_smooth_aug_v1_20261130")
+CTL = Path("/home/lzf/ldx/tmp/gh_pushpull_smooth_aug_v1_v2_20261130")
 
 
 def require(ok, message):

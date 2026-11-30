@@ -11,7 +11,7 @@ from tbps.artifacts import json_bytes, read_json, sha_file
 def main():
     old = Path("/home/lzf/ldx/projects/idea-test-tbps-gh-pushpull-augmentation-v1-20261111/configs/framework/gh_pushpull_aug_v1.server.json")
     f = copy.deepcopy(read_json(old))
-    base = "/home/lzf/ldx/outputs/tbps-framework-gh-pushpull-smooth-aug-v1-20261130"
+    base = "/home/lzf/ldx/outputs/tbps-framework-gh-pushpull-smooth-aug-v1-v2-20261130"
     cfg = ROOT / "configs/framework/gh_pushpull_smooth_aug_v1.server.json"
     f.update(
         name="GH-PushPull-Smooth-Aug-v1",
@@ -20,7 +20,7 @@ def main():
         test_output=base + "/test",
         outputs={k: base + "/" + k for k in ("smoke", "train")},
         audits={k: base + "/" + k + "_cpu_audit" for k in ("smoke", "train")},
-        controls={k: f"/home/lzf/ldx/tmp/gh_pushpull_smooth_aug_v1_{k}_20261130" for k in ("smoke", "train")},
+        controls={k: f"/home/lzf/ldx/tmp/gh_pushpull_smooth_aug_v1_v2_{k}_20261130" for k in ("smoke", "train")},
         attraction={"temperature": 0.07, "pull_weight": 1.0, "push_weight": 1.0},
         augmentation={
             "seed": 42, "views": 3, "local_rows": 4, "local_cols": 2,

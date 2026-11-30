@@ -285,3 +285,20 @@ def test_store_commit_attaches_rollout_and_view_inputs_and_audit_view_bank(tmp_p
     outside.mkdir()
     with pytest.raises(ValueError):
         prune_owned(outside, run)
+
+
+def test_saturated_output_blur_passes_zero_tolerance_budget_projection():
+    from budget_projection import DEFAULT_EPSILON, add_projected_delta
+
+    torch.manual_seed(42)
+    g = SmoothImageGeneratorV2(width=16, blocks=2, settings=SmoothSettings())
+    conv = g.output[-1] if isinstance(g.output, torch.nn.Sequential) else g.output
+    x = torch.rand(3, 3, 384, 128)
+    for sign in (50.0, -50.0):
+        with torch.no_grad():
+            conv.weight.zero_()
+            conv.bias.fill_(sign)
+        delta = g(x)
+        assert float(delta.detach().double().abs().max()) <= DEFAULT_EPSILON
+        adv = add_projected_delta(x, x, delta)
+        assert adv.shape == x.shape and torch.isfinite(adv).all()
