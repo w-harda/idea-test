@@ -1,5 +1,9 @@
 # 项目当前状态（唯一权威入口）
 
+## 候选变体：GH-PushPull-Smooth-Aug-v1 图像平滑去龟甲纹版已启动（2026-11-30）
+
+以固定三视图标准基准 `GH-PushPull-Augmentation-v1`（`052d2472`，R10 Joint `R@1=14.68%`）为底座，保留三视图 KL Push-Pull、`H` SCST 与完整 `8,068` 步 G 更新；图像端换用 `SmoothImageGeneratorV2`（`ReflectionPad2d`、`ChannelSpatialRMSNorm2d`、抗混叠下采样、`tanh` 后置 `7x7 sigma=1.5` 高斯输出滤波）并加入归一化 L2 梯度能正则（`grad_l2_weight=0.02`）。6 项 CPU 测试与 `smoke`/`train` 双预检通过（配置 SHA-256 `4e0f28045745e2d16b216758e7ef7fbe3b7a9670a92ae239ff6df2279ab5e081`），执行 Commit `89b78692`，Supervisor `PID 599137` 已在 `01_smoke` 阶段正常加载 GPU（`1,228 MiB`）。固定基准仍为原 `GH-PushPull-Augmentation-v1`。[方法与启动回执](framework/GH_PUSHPULL_SMOOTH_AUG_V1.md)。
+
 <!-- GH_AUG_CURRENT_BEGIN -->
 ## 当前阶段：GH-PushPull-Augmentation-v1从零60轮及六Joint Test完成
 
