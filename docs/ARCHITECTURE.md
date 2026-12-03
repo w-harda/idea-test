@@ -483,3 +483,7 @@ A1不消费新文本条件，B消费，二者均刷新G→H反馈。Loss/Reward/
 ## Push-pull三视图图像增强
 
 新增tbps.augmented_attraction，复用冻结push-pull目标和原G/H模型，CPU可回放局部/全局recipe生成三个G训练输入。多视图Global平均，属性Local/Retain仅原始视图；当前G完整三视图库引导原H三头SCST一次更新。独立分片Journal、逐视图FP64审计、最新Bank像素回放、配对Checkpoint原生IRRA六Full与报告执行链，不改历史包。见[协议](framework/GH_PUSHPULL_AUG_V1.md)。
+
+## Fixed-JVP＋Push-Pull＋三视图增强消融
+
+新增 `tbps.fixed_jvp_aug`，继承 `AttractionBackend` 仅重写 `condition()`：跳过 `SlotReader` 与 `TextTransport` JVP 重算，直接复用初始干净条件张量的 `attribute_jvps`/`v_local`/`K`/`S_raw`，仅对非 `NOOP` 对抗文本重编码 `z_t`。详见 [协议](framework/GH_FIXED_JVP_PUSHPULL_AUG_V1.md)。

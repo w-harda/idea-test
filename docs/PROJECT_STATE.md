@@ -1,3 +1,9 @@
+<!-- GH_FIXED_JVP_CURRENT_BEGIN -->
+## 当前阶段：GH-FixedJVP-PushPull-Aug-v1 消融分支已封存并准备启动（2026-12-03）
+
+基于 `052d247` 固定标准版单一消融 H 后不重算属性 JVP（`attribute_jvps`/`v_local` 锁死为初始干净 JVP，仅重编码 `z_t` 做 Push-Pull）。详见 [方法与检查](framework/GH_FIXED_JVP_PUSHPULL_AUG_V1.md)。
+<!-- GH_FIXED_JVP_CURRENT_END -->
+
 # 项目当前状态（唯一权威入口）
 
 <!-- GH_AUG_CURRENT_BEGIN -->
