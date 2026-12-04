@@ -23,7 +23,10 @@ def prune_owned(path, run_root):
     root = Path(run_root).resolve()
     require(
         root.name in ("train", "smoke")
-        and root.parent.name == "tbps-framework-gh-fixed-jvp-hsync-aug-v1-20261204",
+        and root.parent.name in (
+            "tbps-framework-gh-fixed-jvp-hsync-aug-v1-20261204",
+            "tbps-framework-gh-fixed-jvp-hsync-aug-v1-attempt2-20261204",
+        ),
         "v2 owned root",
     )
     require(target.is_relative_to(root) and target != root and not Path(path).is_symlink(), "prune confined to owned run")

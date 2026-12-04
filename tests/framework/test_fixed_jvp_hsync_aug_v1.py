@@ -21,7 +21,7 @@ from tbps.fixed_jvp_hsync_aug.sources import HSYNC_SETTINGS, JVP_POLICY, load, v
 from tbps.fixed_jvp_hsync_aug.store import FreshJournal, prune_owned, read_ledger
 
 ROOT = Path(__file__).resolve().parents[2]
-CFG = ROOT / "configs/framework/gh_fixed_jvp_hsync_aug_v1.server.json"
+CFG = ROOT / "configs/framework/gh_fixed_jvp_hsync_aug_v1_attempt2.server.json"
 
 
 @pytest.fixture(autouse=True)
@@ -260,6 +260,10 @@ def test_configuration_and_store_guards(tmp_path):
     assert journal.run == run
     with pytest.raises(ValueError):
         prune_owned(tmp_path / "other/round_1", run)
+    attempt2_run = tmp_path / "tbps-framework-gh-fixed-jvp-hsync-aug-v1-attempt2-20261204/smoke"
+    (attempt2_run / "round_1").mkdir(parents=True)
+    prune_owned(attempt2_run / "round_1", attempt2_run)
+    assert not (attempt2_run / "round_1").exists()
     with no_historical_weights(owned):
         with pytest.raises(ValueError):
             torch.load("/home/lzf/ldx/outputs/tbps-framework-gh-fixed-jvp-pushpull-aug-v1-20261203/train/checkpoints/round_10/G.pt", map_location="cpu")
