@@ -487,3 +487,7 @@ A1不消费新文本条件，B消费，二者均刷新G→H反馈。Loss/Reward/
 ## Fixed-JVP＋Push-Pull＋三视图增强消融
 
 新增 `tbps.fixed_jvp_aug`，继承 `AttractionBackend` 仅重写 `condition()`：跳过 `SlotReader` 与 `TextTransport` JVP 重算，直接复用初始干净条件张量的 `attribute_jvps`/`v_local`/`K`/`S_raw`，仅对非 `NOOP` 对抗文本重编码 `z_t`。详见 [协议](framework/GH_FIXED_JVP_PUSHPULL_AUG_V1.md)。
+
+## Fixed-JVP＋H-Sync 双同步消融
+
+新增 `tbps.fixed_jvp_hsync_aug`，继承 `FixedJVPBackend` 并扩展 `h_sync.train_step`：训练期利用冻结的干净 `S_raw` 与 `attribute_jvps` 同步蒸馏 `H.attribute_head` 并加权奖励语义破坏幅度，测试期保持零泄露纯文本推理。详见 [协议](framework/GH_FIXED_JVP_HSYNC_AUG_V1.md)。

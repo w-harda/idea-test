@@ -1,3 +1,9 @@
+<!-- GH_FIXED_JVP_HSYNC_CURRENT_BEGIN -->
+## 当前阶段：GH-FixedJVP-HSync-Aug-v1 10 轮实验准备启动（2026-12-04）
+
+在 Fixed-JVP 基础上加入 H 侧方案 1（`S_raw` 中心化 KL 蒸馏 `w=0.1`）与方案 2A（固定单位干净 JVP 偏移奖励 `w=3.0`），先运行 10 轮并产出三方配对 Joint 对比。详见 [方法与检查](framework/GH_FIXED_JVP_HSYNC_AUG_V1.md)。
+<!-- GH_FIXED_JVP_HSYNC_CURRENT_END -->
+
 <!-- GH_FIXED_JVP_CURRENT_BEGIN -->
 ## 当前阶段：GH-FixedJVP-PushPull-Aug-v1 消融分支已封存并准备启动（2026-12-03）
 

@@ -699,3 +699,7 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 ## GH-FixedJVP-PushPull-Aug-v1（2026-12-03）
 
 基于 `052d247`（`GH-PushPull-Augmentation-v1`），分支 `codex/gh-fixed-jvp-pushpull-aug-v1`。唯一消融：H 改写后不再调用 `SlotReader` 与重算属性 `JVP`（`max_JVPs=0, max_reader_forwards=0`），全程复用初始干净 `attribute_jvps` 与 `v_local`，仅更新对抗文本 `z_t` 做 Push-Pull（`pull=1, push=1`）。输出 `/home/lzf/ldx/outputs/tbps-framework-gh-fixed-jvp-pushpull-aug-v1-20261203`，控制 `/home/lzf/ldx/tmp/gh_fixed_jvp_pushpull_aug_v1_20261203`。
+
+## GH-FixedJVP-HSync-Aug-v1（2026-12-04，10轮）
+
+基于 `187a2ae`（`GH-FixedJVP-PushPull-Aug-v1`），分支 `codex/gh-fixed-jvp-hsync-aug-v1`。G 保留 Fixed-JVP；H 新增中心化 `S_raw` KL 蒸馏（`distill_weight=0.1`）+ 固定单位干净 JVP 属性破坏奖励（`attr_reward_weight=3.0`）。输出 `/home/lzf/ldx/outputs/tbps-framework-gh-fixed-jvp-hsync-aug-v1-20261204`，控制 `/home/lzf/ldx/tmp/gh_fixed_jvp_hsync_aug_v1_r10_20261204`。
