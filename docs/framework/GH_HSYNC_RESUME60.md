@@ -27,3 +27,7 @@
 ```
 
 只确认后台启动，后续由用户检查。最终完成状态以运行回执为准，准备状态不代表60轮完成。
+
+## 实际启动核验
+
+Supervisor PID/PGID/SID `1378496`，PPID1、无TTY；训练子进程 `1378594`。已从原R10状态进入第11轮 `H_ROLLOUT`（2048条），CUDA allocated `1418232320 bytes`；NVML观测明确为UNAVAILABLE，RAM/disk/inodes门禁均PASS，无启动错误。科学源码及配置不变。启动代码Commit `60d0b086bdb5130f934553a3fc352b15d7f5ae48`，后续由用户检查，不持续监控。
