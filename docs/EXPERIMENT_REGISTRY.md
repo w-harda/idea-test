@@ -703,3 +703,7 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 ## GH-FixedJVP-HSync-Aug-v1（2026-12-04，10轮）
 
 基于 `187a2ae`（`GH-FixedJVP-PushPull-Aug-v1`），分支 `codex/gh-fixed-jvp-hsync-aug-v1`。G 保留 Fixed-JVP；H 新增中心化 `S_raw` KL 蒸馏（`distill_weight=0.1`）+ 固定单位干净 JVP 属性破坏奖励（`attr_reward_weight=3.0`）。输出 `/home/lzf/ldx/outputs/tbps-framework-gh-fixed-jvp-hsync-aug-v1-20261204`，控制 `/home/lzf/ldx/tmp/gh_fixed_jvp_hsync_aug_v1_r10_20261204`。
+
+## 2026-12-05：HSync Attempt 2 R10→R60续跑
+
+同一训练Attempt恢复，不重算前10轮；独立调度与NVML观测兼容，仅续跑HSync。见[协议](framework/GH_HSYNC_RESUME60.md)。
