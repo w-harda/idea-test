@@ -1,0 +1,62 @@
+{
+  "release": "GH-HSync-Aug-v1.0.0",
+  "default_development_method": "GH-FixedJVP-HSync-Aug-v1",
+  "comparison_baseline": "GH-PushPull-Augmentation-v1",
+  "baseline_commit": "052d2472cf921a01e7a8b59be22800415d9f4128",
+  "scientific_commit": "12cc96cd39676e13807dc8564d48fff06cf095fa",
+  "scientific_root": "/home/lzf/ldx/projects/idea-test-tbps-gh-fixed-jvp-hsync-aug-v1-20261204",
+  "configuration": {
+    "path": "/home/lzf/ldx/projects/idea-test-tbps-gh-fixed-jvp-hsync-aug-v1-20261204/configs/framework/gh_fixed_jvp_hsync_aug_v1_attempt2.server.json",
+    "sha256": "658bca44f9a1f10fda5ab0aa28e5b30ba9dc146694c74bc64c205a33b09da6c4"
+  },
+  "continuation_commit": "60d0b086bdb5130f934553a3fc352b15d7f5ae48",
+  "continuation_root": "/home/lzf/ldx/projects/idea-test-tbps-gh-hsync-resume60-20261205",
+  "training": {
+    "rounds": 60,
+    "test_rounds": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "checkpoint_interval": 10,
+    "seed": 42,
+    "g_learning_rate": 0.0002,
+    "h_learning_rate": 0.0001,
+    "image_epsilon": 0.03137254901960784,
+    "text_budget": "original Natural-K; one Unicode character per original native word",
+    "precision": "fp32/math/no_tf32",
+    "jvp_policy": "fixed_initial_clean_jvp_with_updated_adv_zt",
+    "h_sync": {
+      "attr_reward_mode": "abs_unit_jvp_delta",
+      "attr_reward_weight": 3.0,
+      "distill_center_logits": true,
+      "distill_gamma": 3.0,
+      "distill_label_smoothing": 0.05,
+      "distill_weight": 0.1
+    },
+    "augmentation": {
+      "global_chain": 3,
+      "local_cols": 2,
+      "local_rows": 4,
+      "rotation_degrees": 5.0,
+      "seed": 42,
+      "translation_fraction": 0.04,
+      "views": 3
+    },
+    "attraction": {
+      "pull_weight": 1.0,
+      "push_weight": 1.0,
+      "temperature": 0.07
+    }
+  },
+  "latest_audited_comparison_round": 20,
+  "not_claiming_sixty_round_completion": true,
+  "current_training_must_not_be_modified": true,
+  "asset_manifest_sha256": "7a3d564df9fcf9353ca421d5983f3d76fd5ab8d3ae78b5dd5888dc381adc3a0e",
+  "runtime_observer_sha256": "0e775596fdcf90e2d0f8f9d298c4c401cde0826789167bd7eb6b96eef82d2260",
+  "asset_files": 56794,
+  "asset_bytes": 4334090170
+}

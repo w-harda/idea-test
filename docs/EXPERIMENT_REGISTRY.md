@@ -707,3 +707,7 @@ H20新增候选最低40.427635%，历史H9为40.425480%；H60为42.874081%，不
 ## 2026-12-05：HSync Attempt 2 R10→R60续跑
 
 同一训练Attempt恢复，不重算前10轮；独立调度与NVML观测兼容，仅续跑HSync。见[协议](framework/GH_HSYNC_RESUME60.md)。
+
+## 2026-12-05：固定GH-HSync-Aug-v1.0.0代码与迁移资料
+
+这是分发和工程整理，不是新训练Attempt。科学Commit12cc96c、配置658bca44、60轮续跑保持不变；固定默认开发方法为HSync，历史对照保留原Push-pull＋Aug。[固定版本](releases/HSYNC_V1.md)。

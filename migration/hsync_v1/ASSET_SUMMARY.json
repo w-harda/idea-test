@@ -1,0 +1,55 @@
+{
+  "schema": "hsync-migration-manifest-1",
+  "method": "GH-FixedJVP-HSync-Aug-v1",
+  "config": {
+    "path": "/home/lzf/ldx/projects/idea-test-tbps-gh-fixed-jvp-hsync-aug-v1-20261204/configs/framework/gh_fixed_jvp_hsync_aug_v1_attempt2.server.json",
+    "sha256": "658bca44f9a1f10fda5ab0aa28e5b30ba9dc146694c74bc64c205a33b09da6c4"
+  },
+  "file_count": 56794,
+  "total_bytes": 4334090170,
+  "groups": {
+    "code_config": {
+      "files": 846,
+      "bytes": 6591701
+    },
+    "weights_tensors": {
+      "files": 1047,
+      "bytes": 2379823807
+    },
+    "dataset": {
+      "files": 40210,
+      "bytes": 323386364
+    },
+    "metadata_provenance": {
+      "files": 2138,
+      "bytes": 514117886
+    },
+    "fixed_attribute_cache": {
+      "files": 4355,
+      "bytes": 1083337710
+    },
+    "clean_train_gallery": {
+      "files": 8194,
+      "bytes": 18447704
+    },
+    "text_qualification": {
+      "files": 4,
+      "bytes": 8384998
+    }
+  },
+  "note": "Required runtime assets: active source pins, explicit cache/dataset/model manifests and observed CPU preflight reads. Cached upstream provenance JSON is copied byte-for-byte but unrelated historical experiments are not recursively expanded. Report-only environments are exported separately; no active HSync training output is copied.",
+  "observed_runtime_read_coverage": {
+    "trace": "/home/lzf/ldx/releases/gh-hsync-aug-v1/RUNTIME_READS.json",
+    "trace_sha256": "7a7213033019a110f8aa67bff5d89e41ac225ac09456a1b7138da2c67e6a0e35",
+    "extra_files_added": 0,
+    "CPU_preflight_PASS": true,
+    "training_catalog_rows": 2048,
+    "validation_catalog_rows": 128,
+    "clean_features_shape": [
+      2048,
+      512
+    ],
+    "CUDA_initialized": false,
+    "optimizer_steps": 0
+  }
+}

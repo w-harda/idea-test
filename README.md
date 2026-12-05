@@ -1,3 +1,13 @@
+# 当前固定方法：Fixed-JVP＋HSync＋Push-pull＋图像增强
+
+2026-12-05 用户指定后续固定使用GH-HSync-Aug-v1.0.0。原Push-pull＋图像增强保留为固定历史对比基线。
+
+- [固定方法、源码身份及结果](docs/releases/HSYNC_V1.md)
+- [新服务器迁移、环境、数据和运行命令](docs/releases/HSYNC_V1_MIGRATION.md)
+- [冻结配置锁](migration/hsync_v1/RELEASE_LOCK.json)
+
+下方为原项目历史说明。
+
 # TBPS 文本属性提取（第一版）
 
 固定的 13 个槽位及候选值以 [`ontology/upar_attribute_space.yaml`](ontology/upar_attribute_space.yaml) 为准；[`ontology/alias_map.yaml`](ontology/alias_map.yaml) 只维护文本别名。未提及、冲突或无法可靠绑定的值为字符串 `"null"`；明确否定为 `"no"` 或 `"no_glasses"`。

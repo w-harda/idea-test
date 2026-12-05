@@ -1,3 +1,9 @@
+# 当前默认方法（2026-12-05 用户明确指定）
+
+后续开发、复现及新增实验默认固定使用 **GH-FixedJVP-HSync-Aug-v1 / GH-HSync-Aug-v1.0.0**。科学源码Commit `12cc96cd39676e13807dc8564d48fff06cf095fa`，冻结配置SHA `658bca44f9a1f10fda5ab0aa28e5b30ba9dc146694c74bc64c205a33b09da6c4`，入口与材料见 [固定版本](docs/releases/HSYNC_V1.md) 和 [新服务器迁移](docs/releases/HSYNC_V1_MIGRATION.md)。源科学工作树保持只读，不修改正在运行的依赖。
+
+**GH-PushPull-Augmentation-v1继续作为固定历史对比基线**，不删旧结果。代码默认方法与历史对比基线分别记录；后续方法更换须用户明确指定。当前60轮实验仍在运行，版本冻结不代表60轮已完成。新服务器先验证资产/环境、真实Smoke及独立审计，再进入Full；不默默改绝对路径、SHA、预算、损失或模型。
+
 # TBPS项目长期开发规范
 
 本文件随Git维护。当前状态唯一入口是[docs/PROJECT_STATE.md](docs/PROJECT_STATE.md)；架构见[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)，实验来源见[docs/EXPERIMENT_REGISTRY.md](docs/EXPERIMENT_REGISTRY.md)。旧README/PROJECT_STATUS/阶段报告和Windows旧AGENTS是历史快照，不用于推断当前授权或完成状态。人的最新任务指令优先。

@@ -491,3 +491,7 @@ A1不消费新文本条件，B消费，二者均刷新G→H反馈。Loss/Reward/
 ## Fixed-JVP＋H-Sync 双同步消融
 
 新增 `tbps.fixed_jvp_hsync_aug`，继承 `FixedJVPBackend` 并扩展 `h_sync.train_step`：训练期利用冻结的干净 `S_raw` 与 `attribute_jvps` 同步蒸馏 `H.attribute_head` 并加权奖励语义破坏幅度，测试期保持零泄露纯文本推理。详见 [协议](framework/GH_FIXED_JVP_HSYNC_AUG_V1.md)。
+
+## HSync固定发布与迁移层（2026-12-05）
+
+`operations/hsync_pipeline.py`只负责显式的Smoke→六节点训练/审计/评测调度，调用冻结科学树。`hsync_migration.py`只读收集资产并验证SHA；保留绝对路径身份，使用独立Git bundle和文件传输清单。分发层不修改G/H目标、预算、Reader、原生IRRA评分或CPU审计。新实验默认HSync，原Push-pull＋Aug继续作为历史比较基线。详见release文档。

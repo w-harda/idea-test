@@ -1,0 +1,11 @@
+{
+  "original_HSync_CPU_tests": 8,
+  "NVML_continuation_CPU_tests": 4,
+  "migration_and_pipeline_CPU_tests": 5,
+  "total_CPU_tests": 17,
+  "active_source_pins_and_assets_SHA": "PASS",
+  "migration_manifest_verified_files": 56794,
+  "runtime_read_trace": "CPU preflight + catalog 2048 train / 128 validation + 2048x512 clean features",
+  "GPU_or_optimizer_steps_for_packaging": 0,
+  "target_new_server_acceptance": "NOT_RUN_NO_SERVER_PROVIDED"
+}

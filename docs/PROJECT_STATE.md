@@ -1,3 +1,7 @@
+## 当前默认代码：HSync固定发布版（2026-12-05）
+
+用户指定后续固定使用Fixed-JVP＋HSync＋三视图Push-pull增强；历史标准对比仍为GH-PushPull-Augmentation-v1。已独立整理固定版本与迁移入口，正在运行的旧科学树保持原样；新服务器尚未连接或验收。[方法](releases/HSYNC_V1.md)、[迁移](releases/HSYNC_V1_MIGRATION.md)。
+
 <!-- GH_FIXED_JVP_HSYNC_CURRENT_BEGIN -->
 ## 当前阶段：HSync Attempt 2第10轮已审计，授权续跑至60轮（2026-12-05）
 
